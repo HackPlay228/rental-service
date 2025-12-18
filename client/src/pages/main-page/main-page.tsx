@@ -1,20 +1,70 @@
-import { Link } from 'react-router-dom'; 
-import { CitiesCard } from '../../components/cities-card/cities-card';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import type { OffersList } from '../../types/offer';
+import CitiesCardList from '../../components/cities-card-list/cities-card-list';
+import Logo from '../../components/logo/logo';
+import Map from '../../components/map/map';
 
-interface MainPageProps {
+type MainPageProps = {
   rentalOffersCount: number;
+  offersList: OffersList[];
+};
+
+// Функция для получения координат городов по умолчанию
+function getDefaultCityLocation(cityName: string) {
+  const locations: Record<string, { latitude: number; longitude: number; zoom: number }> = {
+    'Paris': { latitude: 48.8566, longitude: 2.3522, zoom: 13 },
+    'Cologne': { latitude: 50.9375, longitude: 6.9603, zoom: 13 },
+    'Brussels': { latitude: 50.8503, longitude: 4.3517, zoom: 13 },
+    'Amsterdam': { latitude: 52.37454, longitude: 4.897976, zoom: 13 },
+    'Hamburg': { latitude: 53.5511, longitude: 9.9937, zoom: 13 },
+    'Dusseldorf': { latitude: 51.2277, longitude: 6.7735, zoom: 13 },
+  };
+  
+  return locations[cityName] || { latitude: 52.37454, longitude: 4.897976, zoom: 13 };
 }
 
-function MainPage({ rentalOffersCount }: MainPageProps) {
+function MainPage({ offersList }: MainPageProps) {
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [activeCity, setActiveCity] = useState<string>('Amsterdam');
+  
+  // Все предложения для активного города
+  const cityOffers = offersList.filter(offer => offer.city.name === activeCity);
+  
+  // Получаем данные города (либо из первого предложения, либо дефолтные)
+  const cityData = cityOffers[0]?.city || { 
+    name: activeCity, 
+    location: getDefaultCityLocation(activeCity)
+  };
+
+  const points = cityOffers.map(offer => offer.location);
+
+  // Находим активную карточку
+  const activeOffer = activeCardId 
+    ? offersList.find(offer => offer.id === activeCardId) 
+    : null;
+
+  const cities = ['Paris', 'Cologne', 'Brussels', 'Amsterdam', 'Hamburg', 'Dusseldorf'];
+
+  // DEBUG: Выводим информацию в консоль
+  useEffect(() => {
+    console.log('Active city:', activeCity);
+    console.log('City offers:', cityOffers);
+    console.log('All offers:', offersList);
+    console.log('Offers by city:');
+    cities.forEach(city => {
+      const count = offersList.filter(o => o.city.name === city).length;
+      console.log(`  ${city}: ${count} offers`);
+    });
+  }, [activeCity, cityOffers, offersList]);
+
   return (
     <div className="page page--gray page--main">
       <header className="header">
         <div className="container">
           <div className="header__wrapper">
             <div className="header__left">
-              <Link className="header__logo-link header__logo-link--active" to="/">
-                <img className="header__logo" src="img/logo.svg" alt="6 cities logo" width="81" height="41" />
-              </Link>
+              <Logo />
             </div>
             <nav className="header__nav">
               <ul className="header__nav-list">
@@ -35,51 +85,41 @@ function MainPage({ rentalOffersCount }: MainPageProps) {
           </div>
         </div>
       </header>
-
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
         <div className="tabs">
           <section className="locations container">
             <ul className="locations__list tabs__list">
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Paris</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Cologne</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Brussels</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item tabs__item--active" to="#">
-                  <span>Amsterdam</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Hamburg</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Dusseldorf</span>
-                </Link>
-              </li>
+              {cities.map((city) => (
+                <li key={city} className="locations__item">
+                  <button 
+                    className={`locations__item-link tabs__item ${activeCity === city ? 'tabs__item--active' : ''}`}
+                    type="button"
+                    onClick={() => setActiveCity(city)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: 'inherit',
+                      color: 'inherit',
+                      padding: '0',
+                      fontFamily: 'inherit'
+                    }}
+                  >
+                    <span>{city}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
           </section>
         </div>
-        
         <div className="cities">
           <div className="cities__places-container container">
             <section className="cities__places places">
               <h2 className="visually-hidden">Places</h2>
-              <b className="places__found">{rentalOffersCount} places to stay in Amsterdam</b>
+              <b className="places__found">
+                {cityOffers.length} {cityOffers.length === 1 ? 'place' : 'places'} to stay in {activeCity}
+              </b>
               <form className="places__sorting" action="#" method="get">
                 <span className="places__sorting-caption">Sort by</span>
                 <span className="places__sorting-type" tabIndex={0}>
@@ -89,25 +129,36 @@ function MainPage({ rentalOffersCount }: MainPageProps) {
                   </svg>
                 </span>
                 <ul className="places__options places__options--custom places__options--opened">
-                  <li className="places__option places__option--active" tabIndex={0}>Popular</li>
+                  <li className="places__option" tabIndex={0}>Popular</li>
                   <li className="places__option" tabIndex={0}>Price: low to high</li>
                   <li className="places__option" tabIndex={0}>Price: high to low</li>
                   <li className="places__option" tabIndex={0}>Top rated first</li>
                 </ul>
               </form>
-              
-              <div className="cities__places-list places__list tabs__content">
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-              </div>
+              {cityOffers.length > 0 ? (
+                <CitiesCardList 
+                  offersList={cityOffers} 
+                  onCardHover={setActiveCardId}
+                />
+              ) : (
+                <div className="cities__places-list places__list tabs__content">
+                  <div className="cities__status-wrapper">
+                    <b className="cities__status">No places to stay available</b>
+                    <p className="cities__status-description">
+                      We could not find any property available at the moment in {activeCity}
+                    </p>
+                  </div>
+                </div>
+              )}
             </section>
-            
             <div className="cities__right-section">
-              <section className="cities__map map"></section>
+              <section className="cities__map map">
+                <Map 
+                  city={cityData.location}
+                  points={points}
+                  selectedPoint={activeOffer?.location}
+                />
+              </section>
             </div>
           </div>
         </div>
@@ -116,4 +167,4 @@ function MainPage({ rentalOffersCount }: MainPageProps) {
   );
 }
 
-export { MainPage };
+export default MainPage;

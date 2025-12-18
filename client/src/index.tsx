@@ -1,12 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { App } from './components/app/app';
-
-// Убираем хеш из URL если есть
-if (window.location.hash) {
-  const cleanUrl = window.location.href.split('#')[0];
-  window.history.replaceState(null, '', cleanUrl);
-}
+import App from './components/app/app';
+import { Setting } from './const';
+import { offers } from './mocks/offers';     
+import { offersList } from './mocks/offers-list'; 
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -14,6 +11,10 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <App />
+    <App
+      rentalOffersCount={Setting.RentalOffersCount}
+      offers={offers}        // ← FullOffer[]
+      offersList={offersList} // ← OffersList[]
+    />
   </React.StrictMode>
 );

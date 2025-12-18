@@ -1,23 +1,64 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { MainPage } from '../../pages/main-page/main-page';
-import { FavoritesPage } from '../../pages/favorites-page/favorites-page';
-import { LoginPage } from '../../pages/login-page/login-page';
-import { OfferPage } from '../../pages/offer-page/offer-page';
-import { NotFoundPage } from '../../pages/not-found-page/not-found-page';
-import { RENTAL_OFFERS_COUNT } from '../../const';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AppRoute, AuthorizationStatus } from '../../const';
+import MainPage from '../../pages/main-page/main-page';
+import LoginPage from '../../pages/login-page/login-page';
+import FavoritesPage from '../../pages/favorites-page/favorites-page';
+import OfferPage from '../../pages/offer-page/offer-page';
+import NotFoundPage from '../../pages/not-found-page/not-found-page';
+import PrivateRoute from '../private-route/private-route';
+import type { FullOffer, OffersList } from '../../types/offer';
+import { reviews } from '../../mocks/reviews';
 
-function App() {
+type AppProps = {
+  rentalOffersCount: number;
+  offers: FullOffer[];
+  offersList: OffersList[];
+};
+
+function App({ rentalOffersCount, offers, offersList }: AppProps) {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<MainPage rentalOffersCount={RENTAL_OFFERS_COUNT} />} />
-        <Route path="/favorites" element={<FavoritesPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/offer/:id" element={<OfferPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route
+          path={AppRoute.Main}
+          element={
+            <MainPage 
+              rentalOffersCount={rentalOffersCount} 
+              offersList={offersList} 
+            />
+          }
+        />
+        <Route
+          path={AppRoute.Login}
+          element={<LoginPage />}
+        />
+        <Route
+          path={AppRoute.Favorites}
+          element={
+            <PrivateRoute authorizationStatus={AuthorizationStatus.NoAuth}>
+              <FavoritesPage 
+                favoriteOffers={offersList.filter(offer => offer.isFavorite)} 
+              />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path={AppRoute.Offer}
+          element={
+            <OfferPage 
+              offers={offers} 
+              nearbyOffers={offersList}
+              reviews={reviews}
+            />
+          }
+        />
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
       </Routes>
     </BrowserRouter>
   );
 }
 
-export { App };
+export default App;
