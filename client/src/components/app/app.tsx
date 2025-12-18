@@ -1,4 +1,7 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useAppDispatch } from '../../store/hooks';
+import { setOffers } from '../../store/actions';
 import { AppRoute, AuthorizationStatus } from '../../const';
 import MainPage from '../../pages/main-page/main-page';
 import LoginPage from '../../pages/login-page/login-page';
@@ -15,18 +18,19 @@ type AppProps = {
   offersList: OffersList[];
 };
 
-function App({ rentalOffersCount, offers, offersList }: AppProps) {
+function App({ offers, offersList }: AppProps) { // Убрал rentalOffersCount из параметров
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(setOffers(offersList));
+  }, [dispatch, offersList]);
+
   return (
     <BrowserRouter>
       <Routes>
         <Route
           path={AppRoute.Main}
-          element={
-            <MainPage 
-              rentalOffersCount={rentalOffersCount} 
-              offersList={offersList} 
-            />
-          }
+          element={<MainPage />}
         />
         <Route
           path={AppRoute.Login}
@@ -43,12 +47,12 @@ function App({ rentalOffersCount, offers, offersList }: AppProps) {
           }
         />
         <Route
-          path={AppRoute.Offer}
+          path="/offer/:id"
           element={
             <OfferPage 
-              offers={offers} 
-              nearbyOffers={offersList}
-              reviews={reviews}
+            offers={offers} 
+            nearbyOffers={offersList}
+            reviews={reviews}
             />
           }
         />

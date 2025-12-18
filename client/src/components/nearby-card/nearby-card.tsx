@@ -19,15 +19,16 @@ function NearbyCard({ id, title, type, price, previewImage, isPremium, rating }:
         </div>
       )}
       <div className="near-places__image-wrapper place-card__image-wrapper">
-        <Link to={`/offer/${id}`}> {/* Убрать AppRoute.Offer */}
-  <img 
-    className="place-card__image" 
-    src={previewImage} 
-    width="260" 
-    height="200" 
-    alt={title}
-  />
-</Link>
+        {/* ПРОВЕРЬ ЭТУ СТРОКУ: */}
+        <Link to={`/offer/${id}`}>
+          <img 
+            className="place-card__image" 
+            src={previewImage} 
+            width="260" 
+            height="200" 
+            alt={title}
+          />
+        </Link>
       </div>
       <div className="place-card__info">
         <div className="place-card__price-wrapper">
@@ -43,7 +44,8 @@ function NearbyCard({ id, title, type, price, previewImage, isPremium, rating }:
           <span className="place-card__rating-value rating__value">{rating}</span>
         </div>
         <h2 className="place-card__name">
-          <Link to={`/offer/${id}`}>{title}</Link> {/* Убрать AppRoute.Offer */}
+          {/* И ЭТУ СТРОКУ: */}
+          <Link to={`/offer/${id}`}>{title}</Link>
         </h2>
         <p className="place-card__type">{type}</p>
       </div>

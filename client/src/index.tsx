@@ -1,9 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux';
 import App from './components/app/app';
-import { Setting } from './const';
-import { offers } from './mocks/offers';     
-import { offersList } from './mocks/offers-list'; 
+import { store } from './store';
+import { offersList } from './mocks/offers-list';
+import { offers } from './mocks/offers';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -11,10 +12,12 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <App
-      rentalOffersCount={Setting.RentalOffersCount}
-      offers={offers}        // ← FullOffer[]
-      offersList={offersList} // ← OffersList[]
-    />
+    <Provider store={store}>
+      <App
+        rentalOffersCount={312}
+        offers={offers}
+        offersList={offersList}
+      />
+    </Provider>
   </React.StrictMode>
 );
