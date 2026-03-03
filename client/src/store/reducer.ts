@@ -1,33 +1,26 @@
 import { createReducer } from '@reduxjs/toolkit';
-import type { CityOffer, OffersList } from '../types/offer';
-import type { SortOffer } from '../types/sort';
-import { CITIES_LOCATION } from '../const';
-import { getCity } from '../utils';
-import { changeCity, setOffers, setSortType } from './actions';
+import {mapFullOffersToOffersList} from '../mocks/offers-list';
+
+import { changeCity, offersCityList } from './action';
+import {offers} from "../mocks/offers.ts";
+import {CITIES_LOCATION} from "../conts.ts";
+import {getCity} from "../utils";
 
 const defaultCity = getCity('Paris', CITIES_LOCATION);
 
-type State = {
-  city: CityOffer;
-  offers: OffersList[];
-  sortType: SortOffer;
+const initialState = {
+    city: defaultCity,
+    offers: mapFullOffersToOffersList(offers)
 };
 
-const initialState: State = {
-  city: defaultCity,
-  offers: [],
-  sortType: 'Popular',
-};
-
-export const reducer = createReducer(initialState, (builder) => {
-  builder
-    .addCase(changeCity, (state, action) => {
-      state.city = action.payload;
-    })
-    .addCase(setOffers, (state, action) => {
-      state.offers = action.payload;
-    })
-    .addCase(setSortType, (state, action) => {
-      state.sortType = action.payload;
-    });
+const reducer = createReducer(initialState, (builder) => {
+    builder
+        .addCase(changeCity, (state, action) => {
+            state.city = action.payload;
+        })
+        .addCase(offersCityList, (state, action) => {
+            state.offers = action.payload;
+        });
 });
+
+export { reducer };

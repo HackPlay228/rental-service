@@ -1,35 +1,33 @@
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { changeCity } from '../../store/actions';
-import { CITIES_LOCATION } from '../../const';
+import { Link } from 'react-router-dom';
+import { useAppDispatch } from '../../hooks';
 
-function CitiesList() {
-  const dispatch = useAppDispatch();
-  const currentCity = useAppSelector((state) => state.city);
 
-  return (
-    <ul className="locations__list tabs__list">
-      {CITIES_LOCATION.map((city) => (
-        <li key={city.name} className="locations__item">
-          <button
-            className={`locations__item-link tabs__item ${currentCity.name === city.name ? 'tabs__item--active' : ''}`}
-            type="button"
-            onClick={() => dispatch(changeCity(city))}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: 'inherit',
-              color: 'inherit',
-              padding: '0',
-              fontFamily: 'inherit'
-            }}
-          >
-            <span>{city.name}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
+import {changeCity} from "../../store/action";
+import type {City} from "../../types/city.ts";
+import {AppRoute, CITIES_LOCATION} from "../../conts.ts";
+
+
+type CitiesListProps = {
+    selectedCity: City | undefined;
+};
+
+function CitiesList({ selectedCity }: CitiesListProps) {
+    const dispatch = useAppDispatch();
+
+    return (
+        <ul className="locations__list tabs__list">
+            {CITIES_LOCATION.map((city) => (
+                <li key={city.title} className="locations__item" onClick={() => dispatch(changeCity(city))}>
+                    <Link
+                        className={`${city.title === selectedCity?.title ? 'tabs__item--active' : 'tabs__item--disable'} locations__item-link tabs__item`}
+                        to={AppRoute.Main}
+                    >
+                        <span>{city.title}</span>
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
 }
 
-export default CitiesList;
+export { CitiesList };

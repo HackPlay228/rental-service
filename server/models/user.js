@@ -1,35 +1,36 @@
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database.js';
 
+
 class User extends Model {}
+
 
 User.init({
   username: {
     type: DataTypes.STRING,
     allowNull: false,
-    validate: { 
-      len: [1, 15] 
+    validate: {
+      len: [1, 15]
     }
   },
   email: {
     type: DataTypes.STRING,
     allowNull: false,
     unique: true,
-    validate: { 
-      isEmail: true 
+    validate: {
+      isEmail: true
     }
   },
   password: {
     type: DataTypes.STRING,
     allowNull: false,
-    validate: {
-      len: [6, 12]
-    }
+
+
   },
   userType: {
-    type: DataTypes.ENUM('normal', 'pro'),
-    allowNull: false,
-    defaultValue: 'normal'
+    type: DataTypes.ENUM,
+    values: ['normal', 'pro'],
+    allowNull: false
   },
   avatar: {
     type: DataTypes.STRING,
@@ -39,7 +40,9 @@ User.init({
   sequelize,
   modelName: 'User',
   tableName: 'users',
-  timestamps: true // автоматически добавит createdAt и updatedAt
 });
 
-export { User };
+
+export {User};
+
+

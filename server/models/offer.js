@@ -1,23 +1,22 @@
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/database.js';
-import { User } from './user.js';
+import {User} from './user.js';
+import Comment from './comment.js';
+
 
 class Offer extends Model {}
+
 
 Offer.init({
   title: {
     type: DataTypes.STRING,
     allowNull: false,
-    validate: { 
-      len: [10, 100] 
-    }
+    validate: { len: [10, 100] }
   },
   description: {
-    type: DataTypes.STRING(1024),
+    type: DataTypes.STRING,
     allowNull: false,
-    validate: { 
-      len: [20, 1024] 
-    }
+    validate: { len: [20, 1024] }
   },
   publishDate: {
     type: DataTypes.DATE,
@@ -35,31 +34,21 @@ Offer.init({
   photos: {
     type: DataTypes.ARRAY(DataTypes.STRING),
     allowNull: false,
-    validate: {
-      isSixPhotos(value) {
-        if (!value || value.length !== 6) {
-          throw new Error('Должно быть ровно 6 фотографий');
-        }
-      }
-    }
+
+
   },
   isPremium: {
     type: DataTypes.BOOLEAN,
-    allowNull: false,
-    defaultValue: false
+    allowNull: false
   },
   isFavorite: {
     type: DataTypes.BOOLEAN,
-    allowNull: false,
-    defaultValue: false
+    allowNull: false
   },
   rating: {
     type: DataTypes.DECIMAL(2, 1),
     allowNull: false,
-    validate: { 
-      min: 1, 
-      max: 5 
-    }
+    validate: { min: 1, max: 5 }
   },
   type: {
     type: DataTypes.ENUM('apartment', 'house', 'room', 'hotel'),
@@ -68,39 +57,21 @@ Offer.init({
   rooms: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    validate: { 
-      min: 1, 
-      max: 8 
-    }
+    validate: { min: 1, max: 8 }
   },
   guests: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    validate: { 
-      min: 1, 
-      max: 10 
-    }
+    validate: { min: 1, max: 10 }
   },
   price: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    validate: { 
-      min: 100, 
-      max: 100000 
-    }
+    validate: { min: 100, max: 100000 }
   },
   features: {
-    type: DataTypes.ARRAY(DataTypes.ENUM(
-      'Breakfast', 
-      'Air conditioning', 
-      'Laptop friendly workspace', 
-      'Baby seat', 
-      'Washer', 
-      'Towels', 
-      'Fridge'
-    )),
-    allowNull: false,
-    defaultValue: []
+    type: DataTypes.ARRAY(DataTypes.ENUM('Breakfast', 'Air conditioning', 'Laptop friendly workspace', 'Baby seat', 'Washer', 'Towels', 'Fridge')),
+    allowNull: false
   },
   commentsCount: {
     type: DataTypes.INTEGER,
@@ -117,19 +88,16 @@ Offer.init({
 }, {
   sequelize,
   modelName: 'Offer',
-  tableName: 'offers',
-  timestamps: true
+  tableName: 'offers'
 });
 
-// Связь с пользователем (автором)
-Offer.belongsTo(User, { 
-  as: 'author', 
-  foreignKey: 'authorId' 
+
+// Связь с пользователем
+Offer.belongsTo(User, { as: 'author', foreignKey: 'authorId' });
+Offer.hasMany(Comment, { 
+  as: 'comments', 
+  foreignKey: 'offerId' 
 });
 
-// Обратная связь (чтобы можно было получить все предложения пользователя)
-User.hasMany(Offer, { 
-  foreignKey: 'authorId' 
-});
 
-export { Offer };
+export {Offer};

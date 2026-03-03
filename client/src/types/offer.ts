@@ -1,21 +1,23 @@
-  export type OfferLocation = {
+
+
+type OfferLocation = {
     latitude: number;
     longitude: number;
     zoom: number;
-  };
+};
 
-  export type CityOffer = {
+type CityOffer = {
     name: string;
     location: OfferLocation;
-  };
+};
 
-  export type HostOffer = {
+type HostOffer = {
     name: string;
     avatarUrl: string;
     isPro: boolean;
-  };
+};
 
-  export type FullOffer = {
+export type FullOffer = {
     id: string;
     title: string;
     type: string;
@@ -31,10 +33,9 @@
     host: HostOffer;
     images: string[];
     maxAdults: number;
-    previewImage: string;
-  };
+};
 
-  export type OffersList = {
+export type OffersList = {
     id: string;
     title: string;
     type: string;
@@ -45,4 +46,4 @@
     isPremium: boolean;
     rating: number;
     previewImage: string;
-  };
+};

@@ -1,18 +1,9 @@
 import { Router } from 'express';
-import offerRoutes from './offerRoutes.js';
-import userRoutes from './userRoutes.js';
-import reviewRoutes from './reviewRoutes.js';
-
+import offerRouter from './offerRoutes.js';
+import userRotes from './userRoutes.js';
 const router = new Router();
 
-// Подключаем все роуты
-router.use('/offers', offerRoutes);
-router.use('/users', userRoutes);
-router.use('/reviews', reviewRoutes);
+router.use('/', offerRouter);
+router.use('/', userRotes);
 
-// Тестовый маршрут
-router.get('/test', (req, res) => {
-  res.json({ message: 'API работает!' });
-});
-
-export default router;
+export default router ;

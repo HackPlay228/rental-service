@@ -1,99 +1,105 @@
 import { Offer } from '../models/offer.js';
+import { User } from '../models/user.js';
+import ApiError from '../error/ApiError.js'; 
+import { adaptOfferToClient, adaptFullOfferToClient } from '../adapters/offerAdapter.js'; 
 
-// Получить все предложения
-export const getAllOffers = async (req, res) => {
-  try {
-    const offers = await Offer.findAll({
-      include: ['author'] // включаем информацию об авторе
-    });
-    res.json(offers);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
+async function getAllOffers(req, res, next) {
+    try {
+        const offers = await Offer.findAll();
+        const adaptedOffers = offers.map(adaptOfferToClient);
+        res.status(200).json(adaptedOffers);
+    } catch (error) {
+        console.error('Не удалось получить список предложений:', error);
+        next(ApiError.internal('Не удалось получить список предложений'));
+    }
+}
 
-// Получить предложение по ID
-export const getOfferById = async (req, res) => {
+async function createOffer(req, res, next) {
+ try {
+   const {
+     title, description, publishDate, city,
+     isPremium, isFavorite, rating, type, rooms, guests, price,
+     features, commentsCount, latitude, longitude, userId
+   } = req.body;
+
+
+   if (!req.files?.previewImage || req.files.previewImage.length === 0) {
+     return next(ApiError.badRequest('Превью изображение обязательно для загрузки'));
+   }
+
+
+   const previewImagePath = `/static/${req.files.previewImage[0].filename}`;
+
+
+   let processedPhotos = [];
+   if (req.files?.photos) {
+     processedPhotos = req.files.photos.map(file => `/static/${file.filename}`);
+   }
+
+
+   let parsedFeatures = [];
+   if (features) {
+     try {
+       parsedFeatures = typeof features === 'string' ? JSON.parse(features) : features;
+     } catch {
+       parsedFeatures = features.split(',');
+     }
+   }
+
+
+   const offer = await Offer.create({
+     title,
+     description,
+     publishDate,
+     city,
+     previewImage: previewImagePath,
+     photos: processedPhotos,
+     isPremium,
+     isFavorite,
+     rating,
+     type,
+     rooms,
+     guests,
+     price,
+     features: parsedFeatures,
+     commentsCount,
+     latitude,
+     longitude,
+     authorId: userId
+   });
+
+
+   return res.status(201).json(offer);
+ } catch (error) {
+   next(ApiError.internal('Не удалось добавить предложение: ' + error.message));
+ }
+}
+async function getFullOffer(req, res, next) {
   try {
+    // 1. Извлекаем id из URL
     const { id } = req.params;
+    
+    // 2. Находим предложение по ID вместе с автором
     const offer = await Offer.findByPk(id, {
-      include: ['author']
+      include: { model: User, as: 'author' }
     });
     
+    // 3. Если не найдено - возвращаем ошибку
     if (!offer) {
-      return res.status(404).json({ error: 'Предложение не найдено' });
+      return next(ApiError.badRequest('Offer not found'));
     }
     
-    res.json(offer);
+    // 4. Адаптируем данные для клиента
+    const adaptedOffer = adaptFullOfferToClient(offer, offer.author);
+    
+    // 5. Возвращаем ответ
+    res.status(200).json(adaptedOffer);
+    
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    // 6. Ловим ошибки
+    console.error('Ошибка при получении предложения:', error);
+    next(ApiError.internal('Не удалось получить предложение'));
   }
-};
+}
 
-// Создать новое предложение
-export const createOffer = async (req, res) => {
-  try {
-    const offerData = req.body;
-    const newOffer = await Offer.create(offerData);
-    res.status(201).json(newOffer);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-};
-
-// Обновить предложение
-export const updateOffer = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const offerData = req.body;
-    
-    const [updated] = await Offer.update(offerData, {
-      where: { id }
-    });
-    
-    if (!updated) {
-      return res.status(404).json({ error: 'Предложение не найдено' });
-    }
-    
-    const updatedOffer = await Offer.findByPk(id);
-    res.json(updatedOffer);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-};
-
-// Удалить предложение
-export const deleteOffer = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const deleted = await Offer.destroy({
-      where: { id }
-    });
-    
-    if (!deleted) {
-      return res.status(404).json({ error: 'Предложение не найдено' });
-    }
-    
-    res.status(204).send(); // 204 No Content
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-// Получить комментарии предложения
-export const getOfferReviews = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const offer = await Offer.findByPk(id, {
-      include: ['reviews']
-    });
-    
-    if (!offer) {
-      return res.status(404).json({ error: 'Предложение не найдено' });
-    }
-    
-    res.json(offer.reviews);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
+export { getAllOffers, createOffer, getFullOffer };

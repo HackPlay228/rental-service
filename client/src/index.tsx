@@ -1,23 +1,21 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
-import App from './components/app/app';
-import { store } from './store';
-import { offersList } from './mocks/offers-list';
-import { offers } from './mocks/offers';
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {App} from "./components/app/app.tsx";
+import {Setting} from "./conts.ts";
+import {offers} from "./mocks/offers.ts";
+import {mapFullOffersToOffersList} from "./mocks/offers-list.ts";
+import {reviews} from "./mocks/reviews.ts";
+import {Provider} from "react-redux";
+import {store} from "./store";
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
-
-root.render(
-  <React.StrictMode>
-    <Provider store={store}>
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+      <Provider store={store}>
       <App
-        rentalOffersCount={312}
-        offers={offers}
-        offersList={offersList}
-      />
-    </Provider>
-  </React.StrictMode>
-);
+      rentalOffersCount={Setting.rentalOffersCount}
+      offersList={mapFullOffersToOffersList(offers)}
+      offers={offers}
+      reviews={reviews}/>
+      </Provider>
+  </StrictMode>,
+)
