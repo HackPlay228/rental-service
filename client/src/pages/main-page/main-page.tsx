@@ -1,119 +1,128 @@
-import { Link } from 'react-router-dom'; 
-import { CitiesCard } from '../../components/cities-card/cities-card';
+import {Logo} from "../../components/logo/logo.tsx";
+import {CitiesCardList} from "../../components/cities-card-list/cities-card-list.tsx";
+import type {OffersList} from "../../types/offer.ts";
+import {cities} from "../../mocks/city.ts";
+import {useEffect, useState} from "react";
+import Map from "../../components/map/map.tsx"
+import type {City, Point} from "../../types/city.ts";
+import {CitiesList} from "../../components/cities-list/cities-list";
+import {useAppSelector} from "../../hooks";
+import {getOffersByCity, sortOffersByType} from "../../utils";
+import type {SortOffer} from "../../types/sort";
+import {SortOptions} from "../../components/sort-options/sort-options.tsx";
 
-interface MainPageProps {
-  rentalOffersCount: number;
+type MainPageProps = {
+    rentalOffersCount: number;
+    offersList: OffersList[];
 }
 
-function MainPage({ rentalOffersCount }: MainPageProps) {
-  return (
-    <div className="page page--gray page--main">
-      <header className="header">
-        <div className="container">
-          <div className="header__wrapper">
-            <div className="header__left">
-              <Link className="header__logo-link header__logo-link--active" to="/">
-                <img className="header__logo" src="img/logo.svg" alt="6 cities logo" width="81" height="41" />
-              </Link>
-            </div>
-            <nav className="header__nav">
-              <ul className="header__nav-list">
-                <li className="header__nav-item user">
-                  <Link className="header__nav-link header__nav-link--profile" to="/favorites">
-                    <div className="header__avatar-wrapper user__avatar-wrapper"></div>
-                    <span className="header__user-name user__name">Oliver.conner@gmail.com</span>
-                    <span className="header__favorite-count">3</span>
-                  </Link>
-                </li>
-                <li className="header__nav-item">
-                  <Link className="header__nav-link" to="/login">
-                    <span className="header__signout">Sign out</span>
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </header>
+function MainPage({offersList}: MainPageProps) {
 
-      <main className="page__main page__main--index">
-        <h1 className="visually-hidden">Cities</h1>
-        <div className="tabs">
-          <section className="locations container">
-            <ul className="locations__list tabs__list">
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Paris</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Cologne</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Brussels</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item tabs__item--active" to="#">
-                  <span>Amsterdam</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Hamburg</span>
-                </Link>
-              </li>
-              <li className="locations__item">
-                <Link className="locations__item-link tabs__item" to="#">
-                  <span>Dusseldorf</span>
-                </Link>
-              </li>
-            </ul>
-          </section>
+    const selectedCity = useAppSelector((state) => state.city);
+    const offersListSelector = useAppSelector((state) => state.offers);
+    const selectedCityOffers = getOffersByCity(selectedCity?.title, offersListSelector);
+    const rentalOffersCount = selectedCityOffers.length;
+    const [activeSort, setActiveSort] = useState<SortOffer>('Popular')
+
+    const [selectedPoint, setSelectedPoint] = useState<Point | undefined>(undefined);
+    const [city, setCity] = useState<City | null>(null);
+    const [cityPoints, setCityPoints] = useState<Point[]>([]);
+
+    useEffect(() => {
+        if (selectedCity?.title) {
+            const foundCity = cities.find((c: City) => c.title === selectedCity.title);
+            if (foundCity) {
+                setCity(foundCity);
+            }
+
+            const cityOffers = getOffersByCity(selectedCity.title, offersListSelector);
+            const points = cityOffers.map((offer) => ({
+                id: offer.id,
+                title: offer.title,
+                lat: offer.location.latitude,
+                lng: offer.location.longitude,
+            }));
+            setCityPoints(points);
+        }
+    }, [selectedCity, offersListSelector]);
+
+    const handleOfferHover = (offerId: string) => {
+        const offer = selectedCityOffers.find((o) => o.id === offerId);
+        if (offer) {
+            const point = cityPoints.find((p) => p.title === offer.title);
+            setSelectedPoint(point);
+        }
+    };
+
+    const handleOfferLeave = () => {
+        setSelectedPoint(undefined);
+    };
+
+    return (
+        <div className="page page--gray page--main">
+            <header className="header">
+                <div className="container">
+                    <div className="header__wrapper">
+                        <div className="header__left">
+                            <Logo/>
+                        </div>
+                        <nav className="header__nav">
+                            <ul className="header__nav-list">
+                                <li className="header__nav-item user">
+                                    <a className="header__nav-link header__nav-link--profile" href="#">
+                                        <div className="header__avatar-wrapper user__avatar-wrapper">
+                                        </div>
+                                        <span className="header__user-name user__name">Myemail@gmail.com</span>
+                                        <span className="header__favorite-count">3</span>
+                                    </a>
+                                </li>
+                                <li className="header__nav-item">
+                                    <a className="header__nav-link" href="#">
+                                        <span className="header__signout">Sign out</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+
+            <main className="page__main page__main--index">
+                <h1 className="visually-hidden">Cities</h1>
+                <div className="tabs">
+                    <section className="locations container">
+                        <CitiesList selectedCity={selectedCity}/>
+                    </section>
+                </div>
+                <div className="cities">
+                    <div className="cities__places-container container">
+                        <section className="cities__places places">
+                            <h2 className="visually-hidden">Places</h2>
+                            <b className="places__found">{rentalOffersCount} places to stay in {selectedCity?.title}</b>
+                            <SortOptions activeSorting={ activeSort } onChange={ (newSorting) => setActiveSort(newSorting) }/>
+                            <CitiesCardList
+                                offersList={sortOffersByType(selectedCityOffers,activeSort)}
+                                isNearby={false}
+                                onOfferHover={handleOfferHover}
+                                onOfferLeave={handleOfferLeave}
+                            />
+                        </section>
+                        <div className="cities__right-section">
+                            <section className="cities__map map">
+                                {city && cityPoints.length > 0 && (
+                                    <Map
+                                        city={city}
+                                        points={cityPoints}
+                                        selectedPoint={selectedPoint}
+                                    />
+                                )}
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </main>
         </div>
-        
-        <div className="cities">
-          <div className="cities__places-container container">
-            <section className="cities__places places">
-              <h2 className="visually-hidden">Places</h2>
-              <b className="places__found">{rentalOffersCount} places to stay in Amsterdam</b>
-              <form className="places__sorting" action="#" method="get">
-                <span className="places__sorting-caption">Sort by</span>
-                <span className="places__sorting-type" tabIndex={0}>
-                  Popular
-                  <svg className="places__sorting-arrow" width="7" height="4">
-                    <use xlinkHref="#icon-arrow-select"></use>
-                  </svg>
-                </span>
-                <ul className="places__options places__options--custom places__options--opened">
-                  <li className="places__option places__option--active" tabIndex={0}>Popular</li>
-                  <li className="places__option" tabIndex={0}>Price: low to high</li>
-                  <li className="places__option" tabIndex={0}>Price: high to low</li>
-                  <li className="places__option" tabIndex={0}>Top rated first</li>
-                </ul>
-              </form>
-              
-              <div className="cities__places-list places__list tabs__content">
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-                <CitiesCard />
-              </div>
-            </section>
-            
-            <div className="cities__right-section">
-              <section className="cities__map map"></section>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  );
+    );
 }
 
-export { MainPage };
+export {MainPage};
