@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch } from '../../hooks';
 
 
-import {changeCity} from "../../store/action";
-import type {City} from "../../types/city.ts";
-import {AppRoute, CITIES_LOCATION} from "../../conts.ts";
+import { changeCity } from "../../store/action.ts";
+import type { City } from "../../types/city.ts";
+import { AppRoute, CITIES_LOCATION } from "../../const.ts";
 
 
 type CitiesListProps = {
@@ -19,7 +19,7 @@ function CitiesList({ selectedCity }: CitiesListProps) {
             {CITIES_LOCATION.map((city) => (
                 <li key={city.title} className="locations__item" onClick={() => dispatch(changeCity(city))}>
                     <Link
-                        className={`${city.title === selectedCity?.title ? 'tabs__item--active' : 'tabs__item--disable'} locations__item-link tabs__item`}
+                        className={`${city.title === selectedCity?.title ? 'tabs_item--active' : 'tabs_item--disable'} locations__item-link tabs__item`}
                         to={AppRoute.Main}
                     >
                         <span>{city.title}</span>

@@ -1,6 +1,6 @@
-import { useState,type KeyboardEvent } from 'react';
-import type {SortOffer} from "../../types/sort";
-import {SortOffersType} from "../../conts.ts";
+import { useState, type KeyboardEvent } from 'react';
+import type { SortOffer } from "../../types/sort.ts";
+import { SortOffersType } from "../../const.ts";
 import classNames from "classnames";
 
 
@@ -41,11 +41,11 @@ function SortOptions({ activeSorting, onChange }: SortPlacesProps) {
                     <use xlinkHref="#icon-arrow-select"></use>
                 </svg>
             </span>
-            <ul className={classNames({'places__options--opened': isOpen}, 'places__options', 'places__options--custom')}>
+            <ul className={classNames({ 'places__options--opened': isOpen }, 'places__options', 'places__options--custom')}>
                 {Object.values(SortOffersType).map((type) => (
                     <li
                         key={type}
-                        className={classNames({'places__option--active': type === activeSorting}, 'places__option')}
+                        className={classNames({ 'places__option--active': type === activeSorting }, 'places__option')}
                         tabIndex={0}
                         onClick={() => sortingItemClickHandler(type as SortOffer)}
                     >

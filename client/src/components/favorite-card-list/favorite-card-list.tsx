@@ -1,11 +1,11 @@
-import type {OffersList} from "../../types/offer.ts";
-import {FavoritesCard} from "../favorite-card/favorite-card.tsx";
+import type { OffersList } from "../../types/offers";
+import { FavoritesCard } from "../favorite-card/favorite-card.tsx";
 
 type FavoritesCardListProps = {
     offersList: OffersList[];
 };
 
-function FavoritesCardList({ offersList }: FavoritesCardListProps){
+function FavoritesCardList({ offersList }: FavoritesCardListProps) {
     const favoriteOffers = offersList.filter((offer) => offer.isFavorite);
 
     const offersByCity = favoriteOffers.reduce<Record<string, OffersList[]>>((acc, offer) => {
@@ -17,7 +17,7 @@ function FavoritesCardList({ offersList }: FavoritesCardListProps){
         return acc;
     }, {});
 
-    return(
+    return (
         <ul className="favorites__list">
             {Object.entries(offersByCity).map(([cityName, cityOffers]) => (
                 <li key={cityName} className="favorites__locations-items">

@@ -1,4 +1,4 @@
-import type {FullOffer} from '../types/offer.ts';
+import type { FullOffer } from "../types/offers";
 
 const offers: FullOffer[] = [
     {
@@ -8,12 +8,12 @@ const offers: FullOffer[] = [
         'type': 'house',
         'price': 510,
         'images': [
-            '/img/amsterdam/amsterdam-1.jpg',
-            '/img/amsterdam/amsterdam-2.jpg',
-            '/img/amsterdam/amsterdam-3.jpg',
-            '/img/amsterdam/amsterdam-4.jpg',
-            '/img/amsterdam/amsterdam-5.jpg',
-            '/img/amsterdam/amsterdam-6.jpg',
+            '../../public/img/amsterdam/amsterdam-1.jpg',
+            '../../public/img/amsterdam/amsterdam-11.jpg',
+            '../../public/img/amsterdam/amsterdam-3.jpg',
+            '../../public/img/amsterdam/amsterdam-4.jpg',
+            '../../public/img/amsterdam/amsterdam-5.jpg',
+            '../../public/img/amsterdam/amsterdam-6.jpg',
         ],
         'city': {
             'name': 'Amsterdam',
@@ -41,7 +41,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Lucas',
-            'avatarUrl': '/img/avatar-lucas.jpg'
+            'avatarUrl': '../../public/img/avatar-lucas.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -56,9 +56,9 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 420,
         'images': [
-            '/img/amsterdam/amsterdam-7.jpg',
-            '/img/amsterdam/amsterdam-8.jpg',
-            '/img/amsterdam/amsterdam-9.jpg',
+            '../../public/img/amsterdam/amsterdam-7.jpg',
+            '../../public/img/amsterdam/amsterdam-8.jpg',
+            '../../public/img/amsterdam/amsterdam-9.jpg',
         ],
         'city': {
             'name': 'Amsterdam',
@@ -86,7 +86,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Maximilian',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -101,8 +101,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 350,
         'images': [
-            '/img/amsterdam/amsterdam-10.jpg',
-            '/img/amsterdam/amsterdam-11.jpg',
+            '../../public/img/amsterdam/amsterdam-10.jpg',
+            '../../public/img/amsterdam/amsterdam-11.jpg',
         ],
         'city': {
             'name': 'Amsterdam',
@@ -128,7 +128,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Emma',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
         'isFavorite': true,
@@ -143,8 +143,8 @@ const offers: FullOffer[] = [
         'type': 'house',
         'price': 890,
         'images': [
-            '/img/amsterdam/amsterdam-12.jpg',
-            '/img/amsterdam/amsterdam-13.jpg',
+            '../../public/img/amsterdam/amsterdam-12.jpg',
+            '../../public/img/amsterdam/amsterdam-13.jpg',
         ],
         'city': {
             'name': 'Amsterdam',
@@ -173,7 +173,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Alexander',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
         'isFavorite': true,
@@ -182,6 +182,7 @@ const offers: FullOffer[] = [
         'maxAdults': 6
     },
 
+    // Paris offers (4 предложения)
     {
         'id': 'bbb86a0e-3f92-446d-9a6e-cbd4b5d38e2b',
         'title': 'Wood and stone place near Eiffel Tower',
@@ -189,12 +190,12 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 370,
         'images': [
-            '/img/paris/paris-1.jpg',
-            '/img/paris/paris-2.jpg',
-            '/img/paris/paris-3.jpg',
-            '/img/paris/paris-4.jpg',
-            '/img/paris/paris-5.jpg',
-            '/img/paris/paris-6.jpg',
+            '../../public/img/paris/paris-1.jpg',
+            '../../public/img/paris/paris-2.jpg',
+            '../../public/img/paris/paris-3.jpg',
+            '../../public/img/paris/paris-4.jpg',
+            '../../public/img/paris/paris-5.jpg',
+            '../../public/img/paris/paris-6.jpg',
         ],
         'city': {
             'name': 'Paris',
@@ -227,7 +228,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Angelina',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
         'isFavorite': true,
@@ -242,8 +243,8 @@ const offers: FullOffer[] = [
         'type': 'room',
         'price': 180,
         'images': [
-            '/img/paris/paris-7.jpg',
-            '/img/paris/paris-8.jpg',
+            '../../public/img/paris/paris-7.jpg',
+            '../../public/img/paris/paris-8.jpg',
         ],
         'city': {
             'name': 'Paris',
@@ -268,7 +269,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Sophie',
-            'avatarUrl': '/img/avatar-sophie.jpg'
+            'avatarUrl': '../../public/img/avatar-sophie.jpg'
         },
         'isPremium': false,
         'isFavorite': false,
@@ -283,8 +284,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 520,
         'images': [
-            '/img/paris/paris-9.jpg',
-            '/img/paris/paris-10.jpg',
+            '../../public/img/paris/paris-9.jpg',
+            '../../public/img/paris/paris-10.jpg',
         ],
         'city': {
             'name': 'Paris',
@@ -312,7 +313,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Pierre',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
         'isFavorite': true,
@@ -327,8 +328,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 450,
         'images': [
-            '/img/paris/paris-11.jpg',
-            '/img/paris/paris-12.jpg',
+            '../../public/img/paris/paris-10.jpg',
+            '../../public/img/paris/paris-12.jpg',
         ],
         'city': {
             'name': 'Paris',
@@ -356,7 +357,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Claire',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -365,6 +366,7 @@ const offers: FullOffer[] = [
         'maxAdults': 3
     },
 
+    // Brussels offers (4 предложения)
     {
         'id': 'hhh86a0e-3f92-446d-9a6e-cbd4b5d38e2h',
         'title': 'Cozy Studio near Grand Place',
@@ -372,9 +374,9 @@ const offers: FullOffer[] = [
         'type': 'room',
         'price': 290,
         'images': [
-            '/img/brussels/brussels-1.jpg',
-            '/img/brussels/brussels-2.jpg',
-            '/img/brussels/brussels-3.jpg',
+            '../../public/img/brussels/brussels-1.jpg',
+            '../../public/img/brussels/brussels-2.jpg',
+            '../../public/img/brussels/brussels-3.jpg',
         ],
         'city': {
             'name': 'Brussels',
@@ -400,7 +402,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Jean',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': false,
         'isFavorite': true,
@@ -415,8 +417,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 380,
         'images': [
-            '/img/brussels/brussels-4.jpg',
-            '/img/brussels/brussels-5.jpg',
+            '../../public/img/brussels/brussels-4.jpg',
+            '../../public/img/brussels/brussels-5.jpg',
         ],
         'city': {
             'name': 'Brussels',
@@ -443,7 +445,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Maria',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -458,8 +460,7 @@ const offers: FullOffer[] = [
         'type': 'house',
         'price': 620,
         'images': [
-            '/img/brussels/brussels-6.jpg',
-            '/img/brussels/brussels-7.jpg',
+            '../../public/img/brussels/brussels-7.jpg',
         ],
         'city': {
             'name': 'Brussels',
@@ -488,7 +489,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Thomas',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': false,
         'isFavorite': true,
@@ -503,8 +504,8 @@ const offers: FullOffer[] = [
         'type': 'room',
         'price': 320,
         'images': [
-            '/img/brussels/brussels-8.jpg',
-            '/img/brussels/brussels-9.jpg',
+            '../../public/img/brussels/brussels-8.jpg',
+            '../../public/img/brussels/brussels-9.jpg',
         ],
         'city': {
             'name': 'Brussels',
@@ -530,7 +531,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Isabelle',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
         'isFavorite': false,
@@ -546,9 +547,9 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 380,
         'images': [
-            '/img/hamburg/hamburg-1.jpg',
-            '/img/hamburg/hamburg-2.jpg',
-            '/img/hamburg/hamburg-3.jpg',
+            '../../public/img/hamburg/hamburg-1.jpg',
+            '../../public/img/hamburg/hamburg-2.jpg',
+            '../../public/img/hamburg/hamburg-3.jpg',
         ],
         'city': {
             'name': 'Hamburg',
@@ -574,7 +575,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Klaus',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -589,8 +590,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 340,
         'images': [
-            '/img/hamburg/hamburg-4.jpg',
-            '/img/hamburg/hamburg-5.jpg',
+            '../../public/img/hamburg/hamburg-4.jpg',
+            '../../public/img/hamburg/hamburg-5.jpg',
         ],
         'city': {
             'name': 'Hamburg',
@@ -617,10 +618,10 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Anna',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
-        'isFavorite': true,
+        'isFavorite': false,
         'rating': 4.7,
         'bedrooms': 1,
         'maxAdults': 2
@@ -632,8 +633,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 520,
         'images': [
-            '/img/hamburg/hamburg-6.jpg',
-            '/img/hamburg/hamburg-7.jpg',
+            '../../public/img/hamburg/hamburg-15.jpg',
+            '../../public/img/hamburg/hamburg-7.jpg',
         ],
         'city': {
             'name': 'Hamburg',
@@ -661,7 +662,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Hans',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -676,8 +677,8 @@ const offers: FullOffer[] = [
         'type': 'room',
         'price': 210,
         'images': [
-            '/img/hamburg/hamburg-8.jpg',
-            '/img/hamburg/hamburg-9.jpg',
+            '../../public/img/hamburg/hamburg-8.jpg',
+            '../../public/img/hamburg/hamburg-9.jpg',
         ],
         'city': {
             'name': 'Hamburg',
@@ -703,10 +704,10 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Lisa',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
-        'isFavorite': true,
+        'isFavorite': false,
         'rating': 4.3,
         'bedrooms': 1,
         'maxAdults': 2
@@ -719,8 +720,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 320,
         'images': [
-            '/img/cologne/cologne-1.jpg',
-            '/img/cologne/cologne-2.jpg',
+            '../../public/img/cologne/cologne-1.jpg',
+            '../../public/img/cologne/cologne-2.jpg',
         ],
         'city': {
             'name': 'Cologne',
@@ -745,10 +746,10 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Thomas',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': false,
-        'isFavorite': true,
+        'isFavorite': false,
         'rating': 4.4,
         'bedrooms': 2,
         'maxAdults': 4
@@ -760,8 +761,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 370,
         'images': [
-            '/img/cologne/cologne-3.jpg',
-            '/img/cologne/cologne-4.jpg',
+            '../../public/img/cologne/cologne-2.jpg',
+            '../../public/img/cologne/cologne-4.jpg',
         ],
         'city': {
             'name': 'Cologne',
@@ -788,7 +789,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Sarah',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -803,8 +804,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 490,
         'images': [
-            '/img/cologne/cologne-5.jpg',
-            '/img/cologne/cologne-6.jpg',
+            '../../public/img/cologne/cologne-5.jpg',
+            '../../public/img/cologne/cologne-18.jpg',
         ],
         'city': {
             'name': 'Cologne',
@@ -832,10 +833,10 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Michael',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
-        'isFavorite': true,
+        'isFavorite': false,
         'rating': 4.9,
         'bedrooms': 3,
         'maxAdults': 6
@@ -847,8 +848,8 @@ const offers: FullOffer[] = [
         'type': 'room',
         'price': 190,
         'images': [
-            '/img/cologne/cologne-7.jpg',
-            '/img/cologne/cologne-8.jpg',
+            '../../public/img/cologne/cologne-7.jpg',
+            '../../public/img/cologne/cologne-8.jpg',
         ],
         'city': {
             'name': 'Cologne',
@@ -874,7 +875,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Julia',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
         'isFavorite': false,
@@ -883,6 +884,7 @@ const offers: FullOffer[] = [
         'maxAdults': 2
     },
 
+    // Dusseldorf offers (4 предложения)
     {
         'id': 'kkk86a0e-3f92-446d-9a6e-cbd4b5d38e2k',
         'title': 'Luxury Apartment in Dusseldorf',
@@ -890,8 +892,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 450,
         'images': [
-            '/img/dusseldorf/dusseldorf-1.jpg',
-            '/img/dusseldorf/dusseldorf-2.jpg',
+            '../../public/img/dusseldorf/dusseldorf-1.jpg',
+            '../../public/img/dusseldorf/dusseldorf-2.jpg',
         ],
         'city': {
             'name': 'Dusseldorf',
@@ -918,7 +920,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Anna',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -933,8 +935,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 290,
         'images': [
-            '/img/dusseldorf/dusseldorf-3.jpg',
-            '/img/dusseldorf/dusseldorf-4.jpg',
+            '../../public/img/dusseldorf/dusseldorf-13.jpg',
+            '../../public/img/dusseldorf/dusseldorf-4.jpg',
         ],
         'city': {
             'name': 'Dusseldorf',
@@ -960,10 +962,10 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Markus',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': false,
-        'isFavorite': true,
+        'isFavorite': false,
         'rating': 4.5,
         'bedrooms': 2,
         'maxAdults': 3
@@ -975,8 +977,8 @@ const offers: FullOffer[] = [
         'type': 'apartment',
         'price': 780,
         'images': [
-            '/img/dusseldorf/dusseldorf-5.jpg',
-            '/img/dusseldorf/dusseldorf-6.jpg',
+            '../../public/img/dusseldorf/dusseldorf-17.jpg',
+            '../../public/img/dusseldorf/dusseldorf-18.jpg',
         ],
         'city': {
             'name': 'Dusseldorf',
@@ -1006,7 +1008,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': true,
             'name': 'Oliver',
-            'avatarUrl': '/img/avatar-max.jpg'
+            'avatarUrl': '../../public/img/avatar-max.jpg'
         },
         'isPremium': true,
         'isFavorite': false,
@@ -1021,8 +1023,8 @@ const offers: FullOffer[] = [
         'type': 'room',
         'price': 220,
         'images': [
-            '/img/dusseldorf/dusseldorf-7.jpg',
-            '/img/dusseldorf/dusseldorf-8.jpg',
+            '../../public/img/dusseldorf/dusseldorf-7.jpg',
+            '../../public/img/dusseldorf/dusseldorf-8.jpg',
         ],
         'city': {
             'name': 'Dusseldorf',
@@ -1048,7 +1050,7 @@ const offers: FullOffer[] = [
         'host': {
             'isPro': false,
             'name': 'Christina',
-            'avatarUrl': '/img/avatar-angelina.jpg'
+            'avatarUrl': '../../public/img/avatar-angelina.jpg'
         },
         'isPremium': false,
         'isFavorite': true,
@@ -1058,4 +1060,4 @@ const offers: FullOffer[] = [
     }
 ];
 
-export {offers};
+export { offers };

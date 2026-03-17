@@ -1,6 +1,7 @@
-import {Link} from "react-router-dom";
-import {useState} from "react";
-import {AppRoute} from "../../conts.ts";
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { AppRoute } from "../../const.ts";
+import type { FullOffer } from "../../types/offers.ts";
 
 type CitiesCardProps = {
     id: string;
@@ -10,25 +11,25 @@ type CitiesCardProps = {
     isPremium: boolean;
     previewImage: string;
     rating: number;
-    isFavorite?: boolean;
     isNearby?: boolean;
     onMouseOver?: (id: string) => void;
     onMouseOut?: () => void;
+    isFavorite: boolean;
 }
 
 function CitiesCard({
-                        id,
-                        title,
-                        type,
-                        price,
-                        previewImage,
-                        isPremium,
-                        rating,
-                        isFavorite = false,
-                        isNearby = false,
-                        onMouseOver,
-                        onMouseOut
-                    }: CitiesCardProps){
+    id,
+    title,
+    type,
+    price,
+    previewImage,
+    isPremium,
+    rating,
+    isNearby = false,
+    onMouseOver,
+    onMouseOut,
+    isFavorite
+}: CitiesCardProps) {
     const [, setActiveOfferId] = useState('');
 
     const handleMouseOver = () => {
@@ -82,17 +83,19 @@ function CitiesCard({
                         <b className="place-card__price-value">&euro;{price}</b>
                         <span className="place-card__price-text">&#47;&nbsp;night</span>
                     </div>
-                    <button className={`place-card__bookmark-button button ${isFavorite ? 'place-card__bookmark-button--active' : ''}`} 
-    type="button">
-    <svg className="place-card__bookmark-icon" width="18" height="19">
-        <use href="/img/sprite.svg#icon-bookmark"></use>
-    </svg>
-    <span className="visually-hidden">To bookmarks</span>
-</button>
+                    <button className={`place-card__bookmark-button ${isFavorite ? "place-card__bookmark-button--active" : ''} button`} type="button">
+                        {isFavorite ? <svg className="place-card__bookmark-icon" width="18" height="19">
+                            <use href="/img/sprite.svg#icon-bookmark"></use>
+                        </svg> : <svg className="place-card__bookmark-icon" width="18" height="19">
+                            <use href="/img/sprite.svg#icon-bookmark"></use>
+                        </svg>}
+
+                        <span className="visually-hidden">To bookmarks</span>
+                    </button>
                 </div>
                 <div className="place-card__rating rating">
                     <div className="place-card__stars rating__stars">
-                        <span style={{width: `${rating * 20}%`}}></span>
+                        <span style={{ width: `${rating * 20}%` }}></span>
                         <span className="visually-hidden">Rating</span>
                     </div>
                 </div>
@@ -107,4 +110,4 @@ function CitiesCard({
     );
 }
 
-export {CitiesCard};
+export { CitiesCard };

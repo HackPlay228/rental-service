@@ -1,6 +1,6 @@
-import type {Point} from "../types/city";
+import type { Point } from "../types/city.ts";
 
-export const POINTS:Point[] = [
+export const POINTS: Point[] = [
     {
         title: "Amsterdam",
         lat: 52.3702,

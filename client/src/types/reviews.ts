@@ -1,4 +1,4 @@
-export type User= {
+export type User = {
     name: string;
     avatarUrl: string;
     isPro: boolean;
@@ -6,7 +6,7 @@ export type User= {
 
 export type ReviewType = {
     id: number;
-    offerId:string;
+    offerId: string;
     comment: string;
     date: string;
     rating: number;

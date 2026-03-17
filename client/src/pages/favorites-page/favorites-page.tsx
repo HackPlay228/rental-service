@@ -1,10 +1,10 @@
-import {Logo} from "../../components/logo/logo.tsx";
-import {FavoritesCardList} from "../../components/favorite-card-list/favorite-card-list.tsx";
-import type {OffersList} from "../../types/offer.ts";
+import { Logo } from "../../components/logo/logo.tsx";
+import { FavoritesCardList } from "../../components/favorite-card-list/favorite-card-list.tsx";
+import type { OffersList } from "../../types/offers.ts";
 
-type FavoritePageProps = {offersList:OffersList[]}
+type FavoritePageProps = { offersList: OffersList[] }
 
-function FavoritesPages({offersList}: FavoritePageProps) {
+function FavoritesPages({ offersList }: FavoritePageProps) {
     const favoriteCount = offersList.filter((offer) => offer.isFavorite).length;
     return (
         <div className="page">
@@ -45,11 +45,11 @@ function FavoritesPages({offersList}: FavoritePageProps) {
             </main>
             <footer className="footer container">
                 <a className="footer__logo-link" href="main.html">
-                    <img className="footer__logo" src="img/logo.svg" alt="Rent service logo" width="64" height="33"/>
+                    <img className="footer__logo" src="img/logo.svg" alt="Rent service logo" width="64" height="33" />
                 </a>
             </footer>
         </div>
     )
 }
 
-export {FavoritesPages};
+export { FavoritesPages };

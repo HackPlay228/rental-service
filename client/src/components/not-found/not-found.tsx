@@ -1,6 +1,6 @@
-function NotFound(){
+function NotFound() {
     return (
-        <div>Страница не найдена</div>
+        <div>PaGe Is nOt FoUnD</div>
     )
 }
 

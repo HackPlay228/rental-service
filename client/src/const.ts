@@ -1,83 +1,81 @@
-import type { CityOffer } from './types/offer';
+import type { City } from "./types/city.ts";
 
-
-export const AppRoute = {
-  Main: '/',
-  Login: '/login',
-  Favorites: '/favorites',
-  Offer: '/offer/:id',
+const Setting = {
+    rentalOffersCount: 312,
 } as const;
 
-// Статусы авторизации
-export const AuthorizationStatus = {
-  Auth: 'AUTH',
-  NoAuth: 'NO_AUTH',
-  Unknown: 'UNKNOWN',
-} as const;
+const AppRoute = {
+    Main: '/',
+    Login: '/login',
+    Favorites: '/favorites',
+    Offer: '/offer'
+}
 
-// Константы приложения
-export const Setting = {
-  RentalOffersCount: 312,
-} as const;
+const AuthorizationStatus = {
+    Auth: "AUTH",
+    NoAuth: "NO_AUTH",
+    UnknownAuth: "UNKNOWN",
+}
 
-// ==== ТВОЙ СУЩЕСТВУЮЩИЙ КОД ====
+const CITIES_LOCATION: City[] = [
+    {
+        title: 'Paris',
+        lat: 48.5112,
+        lng: 2.2055,
+        zoom: 8
+    },
+    {
+        title: 'Cologne',
+        lat: 50.9375,
+        lng: 6.9603,
+        zoom: 8
+    },
+    {
+        title: 'Brussels',
 
-export const CITIES_LOCATION: CityOffer[] = [
-  {
-    name: 'Paris',
-    location: {
-      latitude: 48.8566,
-      longitude: 2.3522,
-      zoom: 13
-    }
-  },
-  {
-    name: 'Cologne',
-    location: {
-      latitude: 50.9375,
-      longitude: 6.9603,
-      zoom: 13
-    }
-  },
-  {
-    name: 'Brussels',
-    location: {
-      latitude: 50.8503,
-      longitude: 4.3517,
-      zoom: 13
-    }
-  },
-  {
-    name: 'Amsterdam',
-    location: {
-      latitude: 52.37454,
-      longitude: 4.897976,
-      zoom: 13
-    }
-  },
-  {
-    name: 'Hamburg',
-    location: {
-      latitude: 53.5511,
-      longitude: 9.9937,
-      zoom: 13
-    }
-  },
-  {
-    name: 'Dusseldorf',
-    location: {
-      latitude: 51.2277,
-      longitude: 6.7735,
-      zoom: 13
-    }
-  },
+        lat: 50.8503,
+        lng: 4.3517,
+        zoom: 8
+    },
+    {
+        title: 'Amsterdam',
+        lat: 52.2226,
+        lng: 4.5322,
+        zoom: 8
+    },
+    {
+        title: 'Hamburg',
+        lat: 53.5511,
+        lng: 9.9937,
+        zoom: 8
+    },
+    {
+        title: 'Dusseldorf',
+        lat: 51.2277,
+        lng: 6.7735,
+        zoom: 8
+    },
 ];
 
-export const SortOffersType = {
-  Popular: 'Popular',
-  PriceToHigh: 'Price: low to high',
-  PriceToLow: 'Price: high to low',
-  TopRated: 'Top rated first',
-} as const;
+const SortOffersType = {
+    Popular: 'Popular',
+    PriceToligh: 'Price: low to high',
+    PriceToLow: 'Price: high to low',
+    TopRated: 'Top rated first',
+};
 
-export type SortType = keyof typeof SortOffersType;
+const APIRoute = {
+    Offers: '/offers',
+    Login: '/login',
+    Logout: '/logout',
+};
+const TIMEOUT_SHOW_ERROR = 2000;
+
+
+export { SortOffersType };
+export { CITIES_LOCATION }
+export { Setting };
+export { AppRoute };
+export { AuthorizationStatus };
+export { APIRoute };
+export { TIMEOUT_SHOW_ERROR };

@@ -1,7 +1,7 @@
-import type {ReviewType} from "../../types/reviews";
+import type { ReviewType } from "../../types/reviews.ts";
 
 
-type ReviewProps ={
+type ReviewProps = {
     review: ReviewType;
 }
 
@@ -21,13 +21,13 @@ function Review(props: ReviewProps) {
                     />
                 </div>
                 <span className="reviews__user-name">
-          {review.user.name}
-        </span>
+                    {review.user.name}
+                </span>
             </div>
             <div className="reviews__info">
                 <div className="reviews__rating rating">
                     <div className="reviews__stars rating__stars">
-                        <span style={{width: `${review.rating * 20}%`}}></span>
+                        <span style={{ width: `${review.rating * 20}%` }}></span>
                         <span className="visually-hidden">Rating</span>
                     </div>
                 </div>

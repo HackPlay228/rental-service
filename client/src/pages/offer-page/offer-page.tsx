@@ -1,25 +1,25 @@
-import {Logo} from "../../components/logo/logo.tsx";
-import type {FullOffer, OffersList} from "../../types/offer.ts";
-import {useParams} from "react-router-dom";
-import {NotFound} from "../../components/not-found/not-found.tsx";
-import {ReviewForm} from "../../components/review-form/review-form.tsx";
-import {ReviewsList} from "../../components/review-list/review-list.tsx";
-import type {ReviewType} from "../../types/reviews.ts";
+import { Logo } from "../../components/logo/logo.tsx";
+import type { FullOffer, OffersList } from "../../types/offers.ts";
+import { useParams } from "react-router-dom";
+import { NotFound } from "../../components/not-found/not-found.tsx";
+import { ReviewForm } from "../../components/review-form/review-form.tsx";
+import { ReviewsList } from "../../components/review-list/review-list.tsx";
+import type { ReviewType } from "../../types/reviews.ts";
 import Map from "../../components/map/map.tsx";
-import type {City, Point} from "../../types/city.ts";
-import {CitiesCardList} from "../../components/cities-card-list/cities-card-list.tsx";
+import type { City, Point } from "../../types/city.ts";
+import { CitiesCardList } from "../../components/CitiesCardList/CitiesCardList.tsx";
 
 type OfferProps = {
     offers: FullOffer[];
     reviews: ReviewType[];
 }
 
-function OfferPage({offers, reviews}: OfferProps) {
+function OfferPage({ offers, reviews }: OfferProps) {
     const params = useParams();
     const offer = offers.find((item) => item.id === params.id);
 
     if (!offer) {
-        return <NotFound/>;
+        return <NotFound />;
     }
 
 
@@ -75,7 +75,7 @@ function OfferPage({offers, reviews}: OfferProps) {
                 <div className="container">
                     <div className="header__wrapper">
                         <div className="header__left">
-                            <Logo/>
+                            <Logo />
                         </div>
                         <nav className="header__nav">
                             <ul className="header__nav-list">
@@ -104,7 +104,7 @@ function OfferPage({offers, reviews}: OfferProps) {
                         <div className="offer__gallery">
                             {offer.images.map((image) => (
                                 <div key={image} className="offer__image-wrapper">
-                                    <img className="offer__image" src={image} alt="Photo studio"/>
+                                    <img className="offer__image" src={image} alt="Photo studio" />
                                 </div>
                             ))}
                         </div>
@@ -129,7 +129,7 @@ function OfferPage({offers, reviews}: OfferProps) {
                             </div>
                             <div className="offer__rating rating">
                                 <div className="offer__stars rating__stars">
-                                    <span style={{width: `${offer.rating * 20}%`}}></span>
+                                    <span style={{ width: `${offer.rating * 20}%` }}></span>
                                     <span className="visually-hidden">Rating</span>
                                 </div>
                                 <span className="offer__rating-value rating__value">{offer.rating}</span>
@@ -188,12 +188,12 @@ function OfferPage({offers, reviews}: OfferProps) {
                             </div>
 
                             <ReviewsList reviews={offerReviews} />
-                            <ReviewForm/>
+                            <ReviewForm />
                         </div>
                     </div>
 
-                    <section className="offer__map map" style={{width: '1144px', margin: '0 auto', display: 'block'}}>
-                    {city && cityPoints.length > 0 && (
+                    <section className="offer__map map" style={{ width: '1144px', margin: '0 auto', display: 'block' }}>
+                        {city && cityPoints.length > 0 && (
                             <Map
                                 city={city}
                                 points={cityPoints}
@@ -218,4 +218,4 @@ function OfferPage({offers, reviews}: OfferProps) {
     )
 }
 
-export {OfferPage};
+export { OfferPage };
