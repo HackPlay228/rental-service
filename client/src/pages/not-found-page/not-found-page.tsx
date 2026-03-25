@@ -1,8 +1,12 @@
+<<<<<<< Updated upstream
 import { Link } from 'react-router-dom';
+=======
+import { Logo } from '../../components/logo/logo';
+>>>>>>> Stashed changes
 
 function NotFoundPage() {
   return (
-    <div className="page page--gray page--main">
+    <div className="page page--gray page--not-found">
       <header className="header">
         <div className="container">
           <div className="header__wrapper">
@@ -15,6 +19,7 @@ function NotFoundPage() {
         </div>
       </header>
 
+<<<<<<< Updated upstream
       <main className="page__main page__main--index page__main--index-empty">
         <div className="cities">
           <div className="cities__places-container cities__places-container--empty container">
@@ -27,10 +32,24 @@ function NotFoundPage() {
             </section>
             <div className="cities__right-section"></div>
           </div>
+=======
+      <main className="page__main page__main--not-found">
+        <div className="container">
+          <section className="not-found">
+            <h1 className="not-found__title">404. Page not found</h1>
+            <p className="not-found__description">
+              Sorry, the page you are looking for does not exist.
+            </p>
+          </section>
+>>>>>>> Stashed changes
         </div>
       </main>
     </div>
   );
 }
 
+<<<<<<< Updated upstream
 export { NotFoundPage };
+=======
+export { NotFoundPage };
+>>>>>>> Stashed changes

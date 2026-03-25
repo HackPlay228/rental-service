@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+<<<<<<< Updated upstream
 import { App } from './components/app/app';
 
 // Убираем хеш из URL если есть
@@ -17,3 +18,18 @@ root.render(
     <App />
   </React.StrictMode>
 );
+=======
+import { Provider } from 'react-redux';
+import { App } from './components/app/app';
+import { store } from './store';
+import { ErrorMessage } from './components/error-message';
+
+ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+  <React.StrictMode>
+    <Provider store={store}>
+      <ErrorMessage />
+      <App />
+    </Provider>
+  </React.StrictMode>
+);
+>>>>>>> Stashed changes
